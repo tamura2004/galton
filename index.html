@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galton Board Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Galton Board</h1>
+        <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="resetBtn">Reset</button>
+            <div class="settings">
+                <label>
+                    Ball Speed:
+                    <input type="range" id="speedSlider" min="1" max="10" value="5">
+                </label>
+                <label>
+                    Number of Balls:
+                    <input type="number" id="ballCount" min="1" max="500" value="100">
+                </label>
+            </div>
+        </div>
+        <canvas id="galtonCanvas"></canvas>
+        <div class="info">
+            <p>Balls dropped: <span id="droppedCount">0</span></p>
+        </div>
+    </div>
+    <script src="galton.js"></script>
+</body>
+</html>
