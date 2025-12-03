@@ -9,12 +9,12 @@ const droppedCountSpan = document.getElementById('droppedCount');
 canvas.width = 800;
 canvas.height = 700;
 
-const ROWS = 12;
+const ROWS = 11;
 const PEG_RADIUS = 4;
 const BALL_RADIUS = 5;
 const BINS = ROWS + 1;
 const GRAVITY = 0.3;
-const BOUNCE_DAMPING = 0.7;
+const BOUNCE_DAMPING = 0.5;
 
 let balls = [];
 let pegs = [];
@@ -105,20 +105,21 @@ class Ball {
 
 function initPegs() {
     pegs = [];
-    const startY = 100;
+    const startY = 120;
     const verticalSpacing = 40;
-    const baseWidth = 500;
+    const baseWidth = canvas.width;
     const centerX = canvas.width / 2;
 
+    const horizontalSpacing = baseWidth / (ROWS + 1);
+
     for (let row = 0; row < ROWS; row++) {
-        const pegsInRow = row + 2;
-        const horizontalSpacing = baseWidth / (pegsInRow + 1);
-        const rowWidth = horizontalSpacing * pegsInRow;
+        const pegsInRow = row + 1;
+        const rowWidth = horizontalSpacing * (pegsInRow - 1);
         const startX = centerX - rowWidth / 2;
 
         for (let col = 0; col < pegsInRow; col++) {
             pegs.push({
-                x: startX + horizontalSpacing * (col + 1),
+                x: startX + horizontalSpacing * col,
                 y: startY + row * verticalSpacing,
                 radius: PEG_RADIUS
             });
